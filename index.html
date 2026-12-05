@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <title>متجري</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>متجري</h1>
+    <button id="settingsBtn" class="icon-btn" aria-label="الإعدادات">⚙</button>
+  </header>
+
+  <main>
+    <section id="tab-products" class="tab active">
+      <div class="sticky">
+        <input id="productSearch" type="search" placeholder="ابحث عن سعر مادة في كل الأقسام…" autocomplete="off">
+        <button id="addCategoryBtn" class="btn primary block">+ قسم جديد</button>
+      </div>
+      <div id="categoryList"></div>
+    </section>
+
+    <section id="tab-order" class="tab">
+      <div class="sticky">
+        <input id="orderSearch" type="search" placeholder="ابحث عن مادة لإضافتها…" autocomplete="off">
+        <div id="orderResults" class="results" hidden></div>
+      </div>
+      <div id="cartList"></div>
+      <div class="checkout">
+        <div class="total"><span>المجموع النهائي</span><strong id="grandTotal">0</strong></div>
+        <div class="row">
+          <button id="completeBtn" class="btn primary grow">إتمام البيع</button>
+          <button id="clearCartBtn" class="btn grow">إفراغ / طلبية جديدة</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-history" class="tab">
+      <div class="summary">
+        <span id="dayLabel">إجمالي مبيعات اليوم</span>
+        <strong id="dayTotal">0</strong>
+        <small id="dayCount"></small>
+      </div>
+      <div class="row">
+        <input id="dateFilter" type="date" class="grow" aria-label="اختر التاريخ">
+        <button id="todayBtn" class="btn">طلبيات اليوم</button>
+      </div>
+      <button id="clearDayBtn" class="btn danger block">مسح سجل اليوم</button>
+      <p class="hint">انقر على الطلبية لعرض تفاصيلها، واضغط مطولاً لحذفها.</p>
+      <div id="orderList"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button data-tab="products" class="active">📦<span>المواد والأسعار</span></button>
+    <button data-tab="order">🛒<span>الطلبية الحالية</span><b id="cartBadge" hidden></b></button>
+    <button data-tab="history">🧾<span>السجل</span></button>
+  </nav>
+
+  <div id="modal" class="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle"></h2>
+      <form id="modalForm" novalidate>
+        <div id="modalBody"></div>
+        <p id="modalError" class="error" role="alert"></p>
+        <div id="modalActions" class="row wrap"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" role="status" hidden></div>
+  <input id="importFile" type="file" accept=".json,application/json" hidden>
+  <noscript>يجب تفعيل جافاسكريبت لتشغيل التطبيق.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>
